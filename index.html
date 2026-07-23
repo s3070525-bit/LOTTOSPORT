@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOTTO 樂得台灣｜口碑 × KOC 行銷策略提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10131c;
+    --ink-2:#181c29;
+    --paper:#eef0f4;
+    --paper-2:#ffffff;
+    --line: rgba(255,255,255,0.12);
+    --line-soft: rgba(16,19,28,0.1);
+    --blue:#2b4bff;
+    --blue-deep:#1530b3;
+    --coral:#ff5a3c;
+    --lime:#c8ff5c;
+    --muted:#8a90a6;
+    --muted-dark:#5b6070;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0; font-weight:900; letter-spacing:.01em;}
+  .display{font-family:'Anton', 'Noto Sans TC', sans-serif; letter-spacing:.03em; text-transform:uppercase;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ===== Layout shells ===== */
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  section{position:relative;}
+  .dark{background:var(--ink); color:#f4f5f8;}
+  .dark .muted{color:var(--muted);}
+  .light .muted{color:var(--muted-dark);}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,19,28,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px; color:#f4f5f8;
+  }
+  .topbar .brand{font-family:'Anton',sans-serif; font-size:18px; letter-spacing:.06em;}
+  .topbar .brand span{color:var(--coral);}
+  .topbar nav{display:flex; gap:22px; font-size:13px;}
+  .topbar nav a{color:var(--muted); text-decoration:none; white-space:nowrap;}
+  .topbar nav a:hover{color:#fff;}
+  @media(max-width:860px){ .topbar nav{display:none;} }
+
+  /* ===== Hero ===== */
+  .hero{
+    background:
+      radial-gradient(1100px 480px at 82% -10%, rgba(43,75,255,.35), transparent 60%),
+      radial-gradient(700px 400px at 5% 110%, rgba(255,90,60,.22), transparent 60%),
+      var(--ink);
+    color:#f4f5f8;
+    padding:112px 0 90px;
+    overflow:hidden;
+  }
+  .hero .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.14em;
+    color:var(--lime); text-transform:uppercase; margin-bottom:26px;
+  }
+  .hero .eyebrow::before{content:""; width:8px; height:8px; background:var(--lime); border-radius:50%; display:inline-block;}
+  .hero h1{
+    font-size:clamp(40px, 6.4vw, 78px);
+    line-height:1.04;
+    max-width:900px;
+  }
+  .hero h1 .accent{color:var(--coral);}
+  .hero p.lede{
+    max-width:620px; margin-top:26px; font-size:17px; color:#c7cade;
+  }
+  .hero .meta-row{
+    display:flex; flex-wrap:wrap; gap:34px; margin-top:56px;
+    border-top:1px solid var(--line); padding-top:26px;
+  }
+  .hero .meta-row div{font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono',monospace;}
+  .hero .meta-row strong{display:block; color:#fff; font-size:14.5px; font-family:'Noto Sans TC'; font-weight:700; margin-top:4px;}
+
+  /* ===== Section headers ===== */
+  .sec{padding:96px 0;}
+  .sec-head{display:flex; align-items:flex-end; gap:20px; justify-content:space-between; margin-bottom:52px; flex-wrap:wrap;}
+  .sec-num{
+    font-family:'Anton',sans-serif; font-size:15px; color:var(--blue);
+    letter-spacing:.1em; margin-bottom:10px; display:block;
+  }
+  .dark .sec-num{color:var(--lime);}
+  .sec-title{font-size:clamp(28px,3.6vw,42px); max-width:640px;}
+  .sec-sub{max-width:420px; font-size:14.5px; color:var(--muted-dark); padding-bottom:6px;}
+  .dark .sec-sub{color:var(--muted);}
+  .rule{height:1px; background:var(--line-soft); margin:0 0 52px;}
+  .dark .rule{background:var(--line);}
+
+  /* ===== Stat cards ===== */
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:var(--radius); overflow:hidden;}
+  .dark .stat-grid{background:var(--line); border-color:var(--line);}
+  .stat-card{background:var(--paper-2); padding:30px 26px;}
+  .dark .stat-card{background:var(--ink-2);}
+  .stat-card .num{font-family:'Anton',sans-serif; font-size:38px; line-height:1;}
+  .stat-card .num .u{font-size:16px; margin-left:4px; font-family:'IBM Plex Mono';}
+  .stat-card .lab{margin-top:10px; font-size:13px; color:var(--muted-dark); font-weight:500;}
+  .dark .stat-card .lab{color:var(--muted);}
+  .stat-card .cite{margin-top:14px; font-size:11.5px; color:var(--blue); font-family:'IBM Plex Mono';}
+  @media(max-width:760px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ===== Two column ===== */
+  .cols-2{display:grid; grid-template-columns:1.1fr .9fr; gap:44px;}
+  @media(max-width:860px){ .cols-2{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--paper-2); border:1px solid var(--line-soft); border-radius:var(--radius);
+    padding:30px;
+  }
+  .light .tag-cloud{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; padding:7px 13px; border-radius:100px;
+    border:1px solid var(--line-soft); color:var(--muted-dark); background:var(--paper);
+  }
+  .tag.pos{border-color:rgba(43,75,255,.35); color:var(--blue-deep); background:rgba(43,75,255,.07);}
+  .tag.risk{border-color:rgba(255,90,60,.4); color:#b8391f; background:rgba(255,90,60,.08);}
+  .tag.warn{border-color:rgba(200,140,20,.4); color:#8a5b00; background:rgba(230,170,20,.1);}
+
+  /* ===== Social listening bar chart ===== */
+  .buzz-card{margin-top:26px;}
+  .buzz-legend{display:flex; gap:22px; font-size:12.5px; color:var(--muted-dark); margin-bottom:22px; font-family:'IBM Plex Mono';}
+  .buzz-legend span{display:inline-flex; align-items:center; gap:7px;}
+  .buzz-legend i{width:11px; height:11px; border-radius:3px; display:inline-block;}
+  .buzz-row{display:grid; grid-template-columns:100px 1fr 34px; align-items:center; gap:14px; margin-bottom:16px;}
+  .buzz-row .b-lab{font-size:13.5px; font-weight:700;}
+  .buzz-row .b-track{background:var(--paper); border-radius:6px; height:22px; overflow:hidden;}
+  .buzz-row .b-fill{height:100%; border-radius:6px;}
+  .buzz-row .b-val{font-family:'IBM Plex Mono'; font-size:13px; font-weight:600;}
+
+  ul.plain{list-style:none; margin:0; padding:0;}
+  ul.plain li{
+    padding:14px 0; border-top:1px solid var(--line-soft); font-size:14.5px; color:var(--muted-dark);
+    display:flex; gap:14px;
+  }
+  ul.plain li:first-child{border-top:none;}
+  ul.plain li b{color:var(--ink); font-weight:700; min-width:96px; flex-shrink:0;}
+
+  /* ===== Comparison table ===== */
+  .tbl-wrap{overflow-x:auto; border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--paper-2);}
+  table.compare{width:100%; border-collapse:collapse; min-width:760px; font-size:14px; color:var(--ink);}
+  table.compare th, table.compare td{padding:18px 20px; text-align:left; border-bottom:1px solid var(--line-soft); vertical-align:top; color:var(--ink);}
+  table.compare thead th{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted-dark); background:var(--paper); border-bottom:2px solid var(--ink);
+  }
+  table.compare tbody td{color:var(--muted-dark);}
+  table.compare tbody tr:last-child td{border-bottom:none;}
+  table.compare td.brand{font-weight:900; white-space:nowrap; color:var(--ink) !important;}
+  table.compare tr.hl td{background:rgba(43,75,255,.05);}
+  table.compare tr.hl td.brand{color:var(--blue-deep) !important;}
+  .pill{display:inline-block; font-family:'IBM Plex Mono'; font-size:11px; padding:3px 9px; border-radius:100px; background:var(--ink); color:#fff; margin-bottom:6px;}
+
+  /* ===== Content pillar cards (Section 3) ===== */
+  .pillar-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:26px;}
+  @media(max-width:860px){ .pillar-grid{grid-template-columns:1fr;} }
+  .pillar{
+    border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--paper-2);
+    padding:32px; position:relative; overflow:hidden;
+  }
+  .pillar::before{
+    content:attr(data-idx); position:absolute; top:-6px; right:14px;
+    font-family:'Anton',sans-serif; font-size:96px; color:var(--paper); z-index:0; line-height:1;
+  }
+  .pillar > *{position:relative; z-index:1;}
+  .pillar .p-eyebrow{font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--blue-deep); letter-spacing:.08em; text-transform:uppercase;}
+  .pillar h3{font-size:22px; margin-top:8px;}
+  .pillar .p-desc{font-size:14px; color:var(--muted-dark); margin-top:10px;}
+  .pillar .hook{
+    margin-top:18px; padding:16px 18px; background:var(--ink); color:#f4f5f8; border-radius:10px;
+    font-size:14px; font-weight:500;
+  }
+  .pillar .hook .hk-lab{display:block; font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--lime); letter-spacing:.1em; margin-bottom:6px; text-transform:uppercase;}
+  .pillar .p-foot{margin-top:16px; font-size:12.5px; color:var(--muted-dark); display:flex; gap:8px; flex-wrap:wrap;}
+  .pillar .p-foot span{background:var(--paper); border:1px solid var(--line-soft); padding:4px 10px; border-radius:100px;}
+
+  /* ===== Threads section ===== */
+  .thr-band{
+    background:var(--ink); color:#f4f5f8; border-radius:20px; padding:44px;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:52px;
+  }
+  @media(max-width:860px){ .thr-band{grid-template-columns:1fr;} }
+  .thr-band .big{font-family:'Anton',sans-serif; font-size:64px; color:var(--lime); line-height:1;}
+  .thr-band .vs{font-family:'IBM Plex Mono'; font-size:13px; color:var(--muted); margin-top:14px;}
+  .thr-band .vs b{color:#fff;}
+
+  .example-card{
+    border:1px dashed rgba(255,255,255,.28); border-radius:14px; padding:22px; margin-top:8px;
+  }
+  .example-card .ex-label{font-family:'IBM Plex Mono'; font-size:11px; color:var(--lime); letter-spacing:.08em; text-transform:uppercase;}
+  .example-card a{color:#9fb2ff; word-break:break-all; font-size:13px;}
+
+  .formula{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:26px 0;
+    font-family:'IBM Plex Mono'; font-size:13.5px;
+  }
+  .formula .step{background:var(--paper-2); border:1px solid var(--line-soft); border-radius:10px; padding:12px 16px; font-weight:600; color:var(--ink);}
+  .formula .arrow{color:var(--blue); font-weight:700;}
+
+  .tier-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:6px;}
+  @media(max-width:860px){ .tier-grid{grid-template-columns:1fr;} }
+  .tier{border:1px solid var(--line-soft); border-radius:var(--radius); padding:26px; background:var(--paper-2);}
+  .tier.mid{border-color:var(--blue); box-shadow:0 0 0 1px var(--blue);}
+  .tier .t-role{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--blue-deep);}
+  .tier h4{font-size:20px; margin-top:8px;}
+  .tier .t-size{font-size:13px; color:var(--muted-dark); margin-top:4px;}
+  .tier ul{margin:16px 0 0; padding-left:18px; font-size:13.5px; color:var(--muted-dark);}
+  .tier ul li{margin-bottom:6px;}
+
+  .spec-list{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:10px;}
+  @media(max-width:760px){ .spec-list{grid-template-columns:1fr;} }
+  .spec-item{display:flex; gap:14px; padding:16px 18px; background:var(--paper-2); border:1px solid var(--line-soft); border-radius:10px;}
+  .spec-item .n{font-family:'Anton'; font-size:20px; color:var(--blue); flex-shrink:0;}
+  .spec-item .t{font-size:13.5px;}
+  .spec-item .t b{display:block; font-size:14px; margin-bottom:3px;}
+
+  /* ===== Footer / CTA ===== */
+  .cta{
+    background:linear-gradient(120deg, var(--blue-deep), var(--blue) 60%, var(--coral));
+    color:#fff; padding:84px 0; text-align:left;
+  }
+  .cta h2{font-size:clamp(26px,4vw,40px); max-width:620px;}
+  .cta p{max-width:520px; color:rgba(255,255,255,.86); margin-top:16px; font-size:15px;}
+  footer{background:var(--ink); color:var(--muted); padding:36px 0; font-size:12.5px; font-family:'IBM Plex Mono';}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  .note{font-size:12.5px; color:var(--muted-dark); margin-top:10px; line-height:1.6;}
+  .dark .note{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">LOTTO <span>×</span> KOC STRATEGY</div>
+    <nav>
+      <a href="#s1">01 聲量現況</a>
+      <a href="#s2">02 競品比較</a>
+      <a href="#s3">03 操作切角</a>
+      <a href="#s4">04 Threads KOC</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Word-of-mouth &amp; KOC Playbook · 2026</div>
+    <h1>LOTTO 樂得台灣<br>口碑 × KOC <span class="accent">行銷策略提案</span></h1>
+    <p class="lede">義大利運動品牌 LOTTO 在台灣以「高CP值、全齡機能鞋」建立起自然口碑，但聲量分散、缺乏系統化操作。本提案盤點品牌現況、競品定位，並提出服飾業慣用的四大口碑切角，以及以 Threads 為核心的 KOC 合作規格。</p>
+    <div class="meta-row">
+      <div>客戶<strong>LOTTO 樂得台灣官網</strong></div>
+      <div>產業<strong>運動休閒鞋服 / 電商零售</strong></div>
+      <div>核心目標<strong>口碑聲量 × KOC 導購矩陣</strong></div>
+      <div>更新日期<strong>2026年7月</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1 -->
+<section class="sec light" id="s1">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">01 / BRAND PULSE</span>
+        <h2 class="sec-title">目前品牌聲量與網路現況</h2>
+      </div>
+      <p class="sec-sub">官方社群基礎穩固，但互動率偏低；真正的口碑動能來自 Dcard 等論壇上「非邀約」的素人自然分享。</p>
+    </div>
+    <div class="rule"></div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">1.15<span class="u">M</span></div>
+        <div class="lab">FB「Lotto Sport Taiwan」粉絲數，官方帳號由台灣總代理伯諾股份有限公司經營</div>
+        <div class="cite">1,149,447 likes・310 talking・82% 推薦（617 則評論）</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">636<span class="u">followers</span></div>
+        <div class="lab">官方 IG「@lottosport_tw」實測現況：187 則貼文、636 位粉絲、68 追蹤中——已有累積但規模仍小</div>
+        <div class="cite">IG: instagram.com/lottosport_tw</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">69<span class="u">followers</span></div>
+        <div class="lab">官方 Threads「@lottosport_tw」實測現況：69 位粉絲，但近期瀏覽次數達 5,227 次</div>
+        <div class="cite">標籤：running／sports／outdoors／hiking／lifestyle</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">NEW<span class="u">代言人</span></div>
+        <div class="lab">2026年6月剛官宣中職球星潘傑楷為新任代言人，「Better than your best」campaign 正在起跑</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:26px; border-color:rgba(43,75,255,.3); background:rgba(43,75,255,.045);">
+      <h3 style="font-size:18px;">最新動態：官方剛宣布新代言人，時機點正好</h3>
+      <p class="muted" style="font-size:14px; margin-top:10px;">LOTTO 於 2026 年 6 月正式宣布攜手中華職棒統一 7-ELEVEn 獅球星「潘帥」潘傑楷擔任品牌代言人，以「Better than your best｜超越昨天的自己」為主軸，搭配 VOLATA 400 閃影跑鞋、SP760 無限寬楦跑鞋等鞋款推出形象照。潘傑楷個人 IG（@pan.35）約 6 萬粉絲、球隊帳號（@unilions_pan35）約 3.4 萬粉絲，且官方預告「未來將展開更多品牌合作計畫」——這是選手文切角可以立刻搭上的現成聲量入口。同時，官方 IG／Threads 帳號都已卡位（@lottosport_tw），代表品牌自有陣地的「地基」已經打好，接下來缺的是持續、有節奏的內容經營與 KOC 導流。值得注意的是，官方 Threads 帳號僅 69 位粉絲，近期瀏覽次數卻高達 5,227 次——粉絲數與觸及量明顯脫鉤，恰好印證了 Threads「不看粉絲數、看互動與內容品質」的演算法特性，這正是本提案主張優先投入 Threads KOC 的關鍵佐證。</p>
+    </div>
+
+    <div class="cols-2" style="margin-top:26px;">
+      <div class="card">
+        <h3 style="font-size:19px;">Dcard／論壇端的品牌關鍵字</h3>
+        <p class="muted" style="font-size:14px; margin-top:8px;">爬梳近一年 Dcard 球鞋版、女孩版、穿搭版貼文與留言，歸納出以下高頻描述：</p>
+        <div class="tag-cloud">
+          <span class="tag pos">高CP值 / 平價</span>
+          <span class="tag pos">義大利品牌但親民</span>
+          <span class="tag pos">小眾牌</span>
+          <span class="tag pos">學生黨愛用</span>
+          <span class="tag pos">蜂巢透氣鞋墊</span>
+          <span class="tag pos">爆彈分子中底彈性</span>
+          <span class="tag pos">登山鞋／防臭鞋墊</span>
+          <span class="tag risk">男鞋分享少</span>
+          <span class="tag risk">耐磨度／脫底疑慮</span>
+          <span class="tag risk">品牌知名度待加強</span>
+        </div>
+        <p class="note">來源：Dcard 球鞋版、女孩版、穿搭版多則貼文與留言彙整（AIRFLOW 5、ARCH500、REXULTRA 登山鞋、8K 鞋墊等產品線討論）。</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:19px;">現況判讀</h3>
+        <ul class="plain">
+          <li><b>觸及基礎</b>官方 FB 破百萬粉絲、82% 高推薦率，具備「說服力背書」但非「話題引爆」陣地</li>
+          <li><b>官方陣地缺口</b>官方 IG 規模仍小（636 粉絲／187 貼文），Threads 帳號僅 69 粉絲但近期瀏覽已達 5,227 次——兩個陣地都已卡位、都還有很大成長空間，且 Threads 的「低粉絲高瀏覽」現象已初步印證演算法紅利存在</li>
+          <li><b>口碑來源</b>真正驅動購買決策的內容其實發生在 Dcard／穿搭社團，而非品牌官方頻道</li>
+          <li><b>族群輪廓</b>學生、通勤久站族、35–60 歲爬山健行的職場中高齡族群，橫跨女性穿搭與機能剛需兩端</li>
+          <li><b>男鞋缺口</b>女鞋、洞洞鞋討論明顯多於男鞋，男鞋口碑內容是可補的白地</li>
+          <li><b>信任落差</b>「意外好穿」是最常見的分享語氣——代表品牌尚未建立起「本來就期待好穿」的心理預期，這正是口碑操作要補的一塊</li>
+          <li><b>時機點</b>新代言人潘傑楷剛官宣、campaign 才起跑，是串接選手文與 KOC 內容的最佳切入時機</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cols-2 buzz-card">
+      <div class="card">
+        <h3 style="font-size:19px;">聲量來源分布（社群聆聽數據）</h3>
+        <p class="muted" style="font-size:13.5px; margin-top:8px;">近期區間內，「LOTTO」關鍵字在四大陣地共約 36 筆聲量，其中社群（IG／Threads）占多數，討論區（PTT／Dcard）占少數：</p>
+        <div class="buzz-legend" style="margin-top:18px;">
+          <span><i style="background:#5aa8f0;"></i>社群（IG／Threads）</span>
+          <span><i style="background:#f2637d;"></i>討論區（PTT／Dcard）</span>
+        </div>
+        <div class="buzz-row">
+          <div class="b-lab">IG</div>
+          <div class="b-track"><div class="b-fill" style="width:100%; background:#5aa8f0;"></div></div>
+          <div class="b-val">16</div>
+        </div>
+        <div class="buzz-row">
+          <div class="b-lab">Threads</div>
+          <div class="b-track"><div class="b-fill" style="width:62.5%; background:#5aa8f0;"></div></div>
+          <div class="b-val">10</div>
+        </div>
+        <div class="buzz-row">
+          <div class="b-lab">PTT</div>
+          <div class="b-track"><div class="b-fill" style="width:50%; background:#f2637d;"></div></div>
+          <div class="b-val">8</div>
+        </div>
+        <div class="buzz-row">
+          <div class="b-lab">Dcard論壇</div>
+          <div class="b-track"><div class="b-fill" style="width:12.5%; background:#f2637d;"></div></div>
+          <div class="b-val">2</div>
+        </div>
+        <p class="note">資料來源：社群聆聽工具匯出數據（近期監測區間，聲量數依主文計）。</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:19px;">主要聲量貢獻帳號</h3>
+        <p class="muted" style="font-size:13.5px; margin-top:8px;">聲量高度集中在少數帳號，尚未形成分散、多元的自然擴散：</p>
+        <ul class="plain" style="margin-top:6px;">
+          <li><b>PTT</b>e-coupon 板：優惠／特賣訊息轉貼，貢獻最大宗聲量</li>
+          <li><b>IG</b>lotto_motorcycle_sl、fy2020888、zine1215 等帳號零星提及</li>
+          <li><b>Threads</b>info.talk_tw、zine1215：多為特賣會公告轉發</li>
+          <li><b>Dcard</b>個人看板零星 2 篇，尚無版面級的自然討論熱度</li>
+        </ul>
+        <p class="note">觀察：目前聲量多由「轉貼型帳號」帶動，真正以第一人稱分享使用經驗的原創聲量占比仍偏低。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px; margin:44px 0 18px;">熱門文章雷達：訊號 vs. 雜訊</h3>
+    <div class="tbl-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>來源</th>
+            <th>文章摘要</th>
+            <th>回文數</th>
+            <th>性質判讀</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="brand">IG · lotto_vi</td>
+            <td>與帳號名稱「lotto」同名巧合的生活貼文，內容與品牌無關</td>
+            <td>132</td>
+            <td><span class="tag risk">雜訊／關鍵字誤判</span></td>
+          </tr>
+          <tr>
+            <td class="brand">IG · zine1215</td>
+            <td>士林特賣會出清公告，LOTTO 為清單中眾多品牌之一</td>
+            <td>11</td>
+            <td><span class="tag warn">多品牌特賣公告</span></td>
+          </tr>
+          <tr>
+            <td class="brand">IG · piecesof_days</td>
+            <td>九州親子旅遊分享文，與品牌無關</td>
+            <td>8</td>
+            <td><span class="tag risk">雜訊／關鍵字誤判</span></td>
+          </tr>
+          <tr>
+            <td class="brand">Threads · zine1215</td>
+            <td>樹林特賣會公告，LOTTO 為清單品牌之一</td>
+            <td>3</td>
+            <td><span class="tag warn">多品牌特賣公告</span></td>
+          </tr>
+          <tr>
+            <td class="brand">Threads · info.talk_tw</td>
+            <td>特賣旺季公告，並列 UGG、LOTTO 等多品牌</td>
+            <td>1</td>
+            <td><span class="tag warn">多品牌特賣公告</span></td>
+          </tr>
+          <tr>
+            <td class="brand">Dcard · 個人看板</td>
+            <td>家電特賣／抽獎資訊，與品牌無關</td>
+            <td>10</td>
+            <td><span class="tag risk">雜訊／關鍵字誤判</span></td>
+          </tr>
+          <tr class="hl">
+            <td class="brand">Dcard · 個人看板</td>
+            <td>健走涼鞋推薦評比，LOTTO 與 HOKA、Skechers 等並列比較</td>
+            <td>1</td>
+            <td><span class="tag pos">真實產品討論</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px; max-width:760px;">關鍵洞察：在監測到的熱門文章中，多數屬於「多品牌特賣公告被動提及」或「關鍵字誤判的雜訊」，真正以 LOTTO 為主角、具產品討論價值的原生內容僅有 1 篇（健走涼鞋評比文）。這印證了前述判讀——品牌聲量的「量」尚可，但「質」高度稀釋，正是 KOC 內容策略需要優先填補的缺口。</p>
+    </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="sec dark" id="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">02 / COMPETITIVE SET</span>
+        <h2 class="sec-title">跟競品的比較</h2>
+      </div>
+      <p class="sec-sub">同貨架上的比較對象並非同代理層級的國際大廠，而是「平價機能鞋」與「時尚休閒鞋」兩端的資源量體都遠大於 LOTTO 的對手。</p>
+    </div>
+    <div class="rule"></div>
+
+    <div class="tbl-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>市場定位</th>
+            <th>鞋款價格帶（實測牌價）</th>
+            <th>主力聲量陣地</th>
+            <th>口碑操作觀察</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hl">
+            <td class="brand">LOTTO 樂得</td>
+            <td><span class="pill">義式血統 × 全齡機能</span>NT$700–1,500 為主力甜蜜點</td>
+            <td>NT$762–1,600（老爹鞋／慢跑鞋常態價）</td>
+            <td>Dcard 自然 UGC 強、FB 粉絲基數大但互動偏被動</td>
+            <td>口碑多為素人「意外好穿」型開箱，尚未系統化操作切角與 KOC 節奏</td>
+          </tr>
+          <tr>
+            <td class="brand">Skechers</td>
+            <td><span class="pill">科技緩震 × 健走機能</span>中高價位、全年齡覆蓋</td>
+            <td>約 NT$1,900–4,000+</td>
+            <td>大量直營／百貨通路 + 高頻付費媒體 + 足科醫師背書</td>
+            <td>以「瞬穿科技」等技術話術＋專業背書建立信任，聲量規模與預算量體最大</td>
+          </tr>
+          <tr>
+            <td class="brand">FILA</td>
+            <td><span class="pill">復古老爹鞋 × 時尚休閒</span>中價位、女性穿搭導向</td>
+            <td>約 NT$1,300–3,000</td>
+            <td>IG 穿搭聲量高，明星／韓系網紅帶貨、聯名話題多</td>
+            <td>穿搭文是核心武器，季節聯名與話題款持續製造新鮮感，但價格帶已明顯高於 LOTTO</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:16px;">說明：Skechers、FILA 之社群粉絲規模多為跨區域／全球帳號，本表以「可驗證的價格帶與內容操作模式」作為比較基準，避免使用未經核實的粉絲數字。</p>
+
+    <div class="card" style="margin-top:32px; background:var(--ink-2); border-color:var(--line);">
+      <h3 style="font-size:19px; color:#fff;">機會缺口</h3>
+      <p style="color:var(--muted); font-size:14.5px; margin-top:10px;">LOTTO 的價格帶其實低於 Skechers、FILA 一截，卻同時具備「義大利足球／網球血統」的品牌故事——這是兩大競品都沒有的敘事資產。目前 Dcard 上的自然分享已經證明「CP值＋機能性」的口碑邏輯成立，缺的是<b style="color:#fff;">有意識、有節奏的內容切角</b>與<b style="color:#fff;">自帶流量的 KOC 矩陣</b>去把野生口碑放大成可預期的聲量成長曲線。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="sec light" id="s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">03 / CONTENT ANGLES</span>
+        <h2 class="sec-title">服飾業慣用的四大口碑操作切角</h2>
+      </div>
+      <p class="sec-sub">四種切角交替操作，避免內容型態單一化，也讓不同族群（學生／通勤族／健行族／穿搭族）都有對應的入口。</p>
+    </div>
+    <div class="rule"></div>
+
+    <div class="pillar-grid">
+      <div class="pillar" data-idx="01">
+        <span class="p-eyebrow">議題文 · Issue-led</span>
+        <h3>從生活痛點切入，再讓產品「順理成章」出現</h3>
+        <p class="p-desc">綁定久站久走族群、開學季預算話題、中高齡爬山健行風潮等既有社會議題，讓品牌成為「解方」而非廣告主角。</p>
+        <div class="hook">
+          <span class="hk-lab">Hook 範例</span>
+          「站櫃三年後，我終於搞懂為什麼老鳥同事的鞋櫃裡都是同一雙鞋」
+        </div>
+        <div class="p-foot"><span>Dcard</span><span>Threads</span><span>職場／服務業社團</span></div>
+      </div>
+
+      <div class="pillar" data-idx="02">
+        <span class="p-eyebrow">選手文 · Athlete-led</span>
+        <h3>借力義式足球／網球血統，用真實訓練場景說話</h3>
+        <p class="p-desc">品牌剛官宣中職球星潘傑楷擔任新代言人（VOLATA 400、SP760 系列），campaign 正在起跑——可同步鎖定業餘路跑者、學生體保生等「看得到訓練量」的真實使用者，強化機能可信度，讓話題延續。</p>
+        <div class="hook">
+          <span class="hk-lab">Hook 範例</span>
+          「潘帥代言的閃影跑鞋，市井路跑者穿起來到底差在哪？」
+        </div>
+        <div class="p-foot"><span>YouTube 短影音</span><span>Threads</span><span>路跑／球類社團</span></div>
+      </div>
+
+      <div class="pillar" data-idx="03">
+        <span class="p-eyebrow">開箱文 · Unboxing</span>
+        <h3>用「反差感」打掉平價鞋的刻板印象</h3>
+        <p class="p-desc">強調實測數據（重量、包覆、蜂巢鞋墊回彈、透氣度），並直球承認「原本不抱期待」，貼近 Dcard 上最常見、最有說服力的分享語氣。</p>
+        <div class="hook">
+          <span class="hk-lab">Hook 範例</span>
+          「1,000 元有找的義大利品牌鞋，開箱前我完全不抱期待⋯⋯」
+        </div>
+        <div class="p-foot"><span>Dcard</span><span>Threads</span><span>開箱型 YouTuber</span></div>
+      </div>
+
+      <div class="pillar" data-idx="04">
+        <span class="p-eyebrow">穿搭文 · OOTD（最高頻）</span>
+        <h3>老爹鞋 × 洞洞鞋的日常混搭，內容產出頻率最高</h3>
+        <p class="p-desc">通勤、約會、親子出遊等情境穿搭，搭配色系教學。因為產出量大、業配感也最容易被看穿，需與其他三種切角交替，避免洗版式疲乏。</p>
+        <div class="hook">
+          <span class="hk-lab">Hook 範例</span>
+          「梅雨季選鞋指南：洞洞鞋到底能不能通勤穿？」
+        </div>
+        <div class="p-foot"><span>Instagram</span><span>Threads</span><span>Dcard 穿搭版</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="sec dark" id="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">04 / THREADS KOC</span>
+        <h2 class="sec-title">Threads KOC：自備流量的規格建議</h2>
+      </div>
+      <p class="sec-sub">Threads 的推薦機制不看粉絲數，看「互動＋原創＋對話感」——這正是 KOC（而非大型 KOL）的主場。</p>
+    </div>
+    <div class="rule"></div>
+
+    <div class="thr-band">
+      <div>
+        <div class="big">5%</div>
+        <div class="vs">奈米網紅／KOC（粉絲數 &lt; 1萬）平均互動率</div>
+      </div>
+      <div>
+        <div class="big">&lt;1.5%</div>
+        <div class="vs">百萬級 KOL／Mega-Influencer 平均互動率，成本卻高出許多</div>
+      </div>
+    </div>
+    <p class="note" style="max-width:720px; margin-bottom:40px;">數據參考 Influencer Marketing Hub 相關研究，經台灣行銷顧問彙整於 2026 網紅行銷分析中；Threads 演算法公式可簡化為「互動＋原創＋對話感 = 曝光最大化」，一則素人真實貼文的「串文」擴散力，甚至可能超越中型 KOL 的業配文。</p>
+
+    <div class="cols-2" style="margin-bottom:52px;">
+      <div class="card" style="background:var(--ink-2); border-color:var(--line); color:#f4f5f8;">
+        <h3 style="font-size:19px; color:#fff;">你附的範例貼文，是這類內容的參考基準</h3>
+        <p style="color:var(--muted); font-size:14px; margin-top:10px;">Threads 內容需登入才能瀏覽，系統無法直接讀取貼文內文，但可以把它當作規格範本：<b style="color:#fff;">第一人稱生活敘事、口語化用詞、單張或少量圖片、不強推銷、結尾留有讓人想留言的開放式語氣</b>。這種「像朋友發廢文」的質地，正是 Threads 演算法偏好、也最容易被自然轉發（串文）的內容型態。</p>
+        <div class="example-card">
+          <div class="ex-label">Reference Post</div>
+          <a href="https://www.threads.com/@__yywen/post/DZM6C_DkzGn" target="_blank" rel="noopener">threads.com/@__yywen/post/DZM6C_DkzGn</a>
+        </div>
+      </div>
+      <div class="card" style="background:var(--ink-2); border-color:var(--line); color:#f4f5f8;">
+        <h3 style="font-size:19px; color:#fff;">內容公式（建議套用在四大切角上）</h3>
+        <div class="formula">
+          <div class="step">生活化痛點開場</div>
+          <div class="arrow">→</div>
+          <div class="step">自然帶出產品</div>
+          <div class="arrow">→</div>
+          <div class="step">反問句 / 開放結尾</div>
+        </div>
+        <p style="color:var(--muted); font-size:13.5px;">避免以「感謝 OO 邀約體驗」開場——這是最容易被讀者一眼認出業配、也最傷 Threads 演算法互動率的寫法。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>把野生口碑，變成可預期的聲量成長曲線</h2>
+    <p>下一步建議：先以微型 KOC 為主力，在 Threads 上以「開箱文＋穿搭文」快速測試四大切角的內容反應，並同步啟動 Dcard 議題文佈局，兩者互相導流、逐步補上官方 IG／Threads 的自有陣地缺口。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>LOTTO 樂得台灣 — 口碑 × KOC 行銷策略提案</span>
+    <span>資料整理日期：2026年7月</span>
+  </div>
+</footer>
+
+</body>
+</html>
